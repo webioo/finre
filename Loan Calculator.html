@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinRecord by Webio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="https://webio.space" target="_blank">
+                <img src="FINRECORD FINAL LOGO.png" alt="FinRecord by Webio Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Cash Manager.html">
+                            <i class="fas fa-cash-register"></i> Cash Manager
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Loan Calculator.html">
+                            <i class="fas fa-calculator"></i> Loan Calculator
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Finbot4.0.html">
+                            <i class="fas fa-robot"></i> FinBot 4.0
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="New Enrollment.html">
+                            <i class="fas fa-user-plus"></i> New Enrollment
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <span class="navbar-text me-3" id="user-info">Welcome, CSP</span>
+                    <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card p-5">
+                    <h2 class="text-center mb-4">
+                        <i class="fas fa-calculator"></i> Loan Calculator
+                    </h2>
+
+                    <form id="loan-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="amount" class="form-label">
+                                    <i class="fas fa-rupee-sign"></i> Loan Amount (₹)
+                                </label>
+                                <input type="number" class="form-control" id="amount" placeholder="Enter loan amount" min="1000" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="interest" class="form-label">
+                                    <i class="fas fa-percent"></i> Interest Rate (%)
+                                </label>
+                                <input type="number" class="form-control" id="interest" placeholder="Enter interest rate" step="0.1" min="1" max="50" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="years" class="form-label">
+                                <i class="fas fa-calendar"></i> Loan Tenure (Years)
+                            </label>
+                            <input type="number" class="form-control" id="years" placeholder="Enter number of years" min="1" max="30" required>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-custom">
+                                <i class="fas fa-calculator"></i> Calculate EMI
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Results -->
+                    <div id="results" class="mt-4" style="display: none;">
+                        <h4 class="text-center mb-3">Loan Calculation Results</h4>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card result-card text-center p-3">
+                                    <h6>Monthly EMI</h6>
+                                    <h4>₹<span id="monthly-payment">0</span></h4>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card result-card text-center p-3">
+                                    <h6>Total Amount</h6>
+                                    <h4>₹<span id="total-payment">0</span></h4>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card result-card text-center p-3">
+                                    <h6>Total Interest</h6>
+                                    <h4>₹<span id="total-interest">0</span></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3">
+                            <button class="btn btn-secondary btn-custom" onclick="resetCalculator()">
+                                <i class="fas fa-redo"></i> Calculate Again
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 <a href="https://webio.space" target="_blank" class="text-decoration-none text-white">FinRecord by Webio</a>. All Rights Reserved.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/loan-calculator.js"></script>
+</body>
+</html>

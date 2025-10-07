@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinRecord by Webio - New Enrollment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="enrollment-page">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="https://webio.space" target="_blank">
+                <img src="FINRECORD FINAL LOGO.png" alt="FinRecord by Webio Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Cash Manager.html">
+                            <i class="fas fa-cash-register"></i> Cash Manager
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Loan Calculator.html">
+                            <i class="fas fa-calculator"></i> Loan Calculator
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Finbot4.0.html">
+                            <i class="fas fa-robot"></i> FinBot 4.0
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="New Enrollment.html">
+                            <i class="fas fa-user-plus"></i> New Enrollment
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <span class="navbar-text me-3" id="user-info">Welcome, CSP</span>
+                    <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="fas fa-info-circle"></i>
+            Fill in customer details below. Data is stored locally.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Enrollment Form -->
+        <div class="card p-4 mb-4">
+            <h3 class="mb-4 text-center">
+                <i class="fas fa-user-plus"></i> New Customer Enrollment
+            </h3>
+
+            <form id="enrollment-form">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="name" required aria-required="true">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label">Email *</label>
+                        <input type="email" class="form-control" id="email" required aria-required="true">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="mobile" class="form-label">Mobile Number *</label>
+                        <input type="tel" class="form-control" id="mobile" pattern="[0-9]{10}" required aria-required="true">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Photo</label>
+                        <div class="mb-2">
+                            <input type="file" class="form-control" id="photoFile" accept="image/*">
+                        </div>
+                        <div class="form-text">Or enter photo URL:</div>
+                        <input type="url" class="form-control" id="imageLink" placeholder="https://example.com/photo.jpg">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Gender *</label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="male" value="Male" required aria-required="true">
+                                <label class="form-check-label" for="male">Male</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="female" value="Female" required>
+                                <label class="form-check-label" for="female">Female</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Debit Card Required</label>
+                        <div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="cards" value="Visa" id="visa">
+                                <label class="form-check-label" for="visa">Visa</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="cards" value="MasterCard" id="mastercard">
+                                <label class="form-check-label" for="mastercard">MasterCard</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="cards" value="RuPay" id="rupay">
+                                <label class="form-check-label" for="rupay">RuPay</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" id="submit-btn" class="btn btn-primary btn-custom me-2">
+                        <i class="fas fa-save"></i> Submit
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-custom" onclick="clearForm()">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Enrolled Customers -->
+        <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4><i class="fas fa-users"></i> Enrolled Customers</h4>
+                <button class="btn btn-success btn-custom" onclick="printList()">
+                    <i class="fas fa-print"></i> Print List
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Gender</th>
+                            <th>Cards</th>
+                            <th>Photo</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-table">
+                        <!-- Customers will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 <a href="https://webio.space" target="_blank" class="text-decoration-none text-white">FinRecord by Webio</a>. All Rights Reserved.</p>
+    </div>
+
+    <!-- Print Section (hidden) -->
+    <div id="print-section" style="display: none;">
+        <h2 class="text-center mb-4">Enrolled Customers List</h2>
+        <div id="print-content"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/enrollment.js"></script>
+</body>
+</html>

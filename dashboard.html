@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinRecord by Webio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="https://webio.space" target="_blank">
+                <img src="FINRECORD FINAL LOGO.png" alt="FinRecord by Webio Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Cash Manager.html">
+                            <i class="fas fa-cash-register"></i> Cash Manager
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Loan Calculator.html">
+                            <i class="fas fa-calculator"></i> Loan Calculator
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Finbot4.0.html">
+                            <i class="fas fa-robot"></i> FinBot 4.0
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="New Enrollment.html">
+                            <i class="fas fa-user-plus"></i> New Enrollment
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <span class="navbar-text me-3" id="user-info">Welcome, CSP</span>
+                    <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h1 class="display-4 text-white"><i class="fas fa-tachometer-alt"></i> Welcome</h1>
+                <p class="lead text-white">Your central hub for managing customer banking operations</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Cash Manager Card -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center p-4 fade-in-up">
+                    <div class="card-body">
+                        <i class="fas fa-cash-register text-success dashboard-icon"></i>
+                        <h5 class="card-title">Cash Manager</h5>
+                        <p class="card-text">Manage deposits and withdrawals with real-time balance tracking.</p>
+                        <a href="Cash Manager.html" class="btn btn-success btn-custom">Access</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loan Calculator Card -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center p-4 fade-in-up">
+                    <div class="card-body">
+                        <i class="fas fa-calculator text-primary dashboard-icon"></i>
+                        <h5 class="card-title">Loan Calculator</h5>
+                        <p class="card-text">Calculate EMI for loan applications with detailed breakdowns.</p>
+                        <a href="Loan Calculator.html" class="btn btn-primary btn-custom">Calculate</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FinBot Card -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center p-4 fade-in-up">
+                    <div class="card-body">
+                        <i class="fas fa-robot text-warning dashboard-icon"></i>
+                        <h5 class="card-title">FinBot 4.0</h5>
+                        <p class="card-text">AI-powered chatbot for customer financial assistance.</p>
+                        <a href="Finbot4.0.html" class="btn btn-warning btn-custom">Chat</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Enrollment Card -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center p-4 fade-in-up">
+                    <div class="card-body">
+                        <i class="fas fa-user-plus text-info dashboard-icon"></i>
+                        <h5 class="card-title">New Enrollment</h5>
+                        <p class="card-text">Enroll new customers with complete profile management.</p>
+                        <a href="New Enrollment.html" class="btn btn-info btn-custom">Enroll</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card p-4">
+                    <h4 class="text-center mb-4">Quick Overview</h4>
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <h3 id="total-customers">0</h3>
+                                <p>Customers Enrolled</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <h3 id="total-balance">₹0</h3>
+                                <p>Current Balance</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <h3 id="total-deposits">₹0</h3>
+                                <p>Total Deposits</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <h3 id="total-withdrawals">₹0</h3>
+                                <p>Total Withdrawals</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 <a href="https://webio.space" target="_blank" class="text-decoration-none text-white">FinRecord by Webio</a>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

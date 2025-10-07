@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinRecord by Webio - FinBot 4.0</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="finbot-page">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="https://webio.space" target="_blank">
+                <img src="FINRECORD FINAL LOGO.png" alt="FinRecord by Webio Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Cash Manager.html">
+                            <i class="fas fa-cash-register"></i> Cash Manager
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Loan Calculator.html">
+                            <i class="fas fa-calculator"></i> Loan Calculator
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Finbot4.0.html">
+                            <i class="fas fa-robot"></i> FinBot 4.0
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="New Enrollment.html">
+                            <i class="fas fa-user-plus"></i> New Enrollment
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <span class="navbar-text me-3" id="user-info">Welcome, CSP</span>
+                    <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FinBot Chatbot -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card fade-in-up">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4><i class="fas fa-robot"></i> FinBot 4.0 - Your Financial Assistant</h4>
+                        <p class="mb-0">Ask me anything about banking, loans, or financial services!</p>
+                    </div>
+                    <div class="card-body" style="height: 500px; overflow-y: auto;" id="chat-messages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <i class="fas fa-robot"></i>
+                                <span>Hello! I'm FinBot, your financial assistant. How can I help you today?</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="user-input" placeholder="Type your financial question here..." onkeypress="handleKeyPress(event)">
+                            <button class="btn btn-primary" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 <a href="https://webio.space" target="_blank" class="text-decoration-none text-white">FinRecord by Webio</a>. All Rights Reserved.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/finbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinRecord by Webio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand" href="https://webio.space" target="_blank">
+        <img src="FINRECORD FINAL LOGO.png" alt="FinRecord by Webio Logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">
+              <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="Cash Manager.html">
+              <i class="fas fa-cash-register"></i> Cash Manager
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Loan Calculator.html">
+              <i class="fas fa-calculator"></i> Loan Calculator
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Finbot4.0.html">
+              <i class="fas fa-robot"></i> FinBot 4.0
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="New Enrollment.html">
+              <i class="fas fa-user-plus"></i> New Enrollment
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#profileModal">
+              <i class="fas fa-user"></i> Profile
+            </a>
+          </li>
+        </ul>
+        <div class="d-flex">
+          <button class="btn btn-outline-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#supportModal">
+            <i class="fas fa-life-ring"></i> Support
+          </button>
+          <span class="navbar-text me-3" id="user-info">Welcome, CSP</span>
+          <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="success-toast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="success-message">Success!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+    <div id="error-toast" class="toast align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="error-message">Error!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+      <i class="fas fa-exclamation-triangle"></i>
+      Data is stored locally. Please export your data before refreshing the page.
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Balance Cards -->
+    <div class="row mb-4">
+      <div class="col-md-4 mb-3">
+        <div class="card balance-card text-center p-4">
+          <h5><i class="fas fa-arrow-up"></i> Total Deposit</h5>
+          <h2>₹<span id="total-deposit">0</span></h2>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card balance-card text-center p-4">
+          <h5><i class="fas fa-arrow-down"></i> Total Withdraw</h5>
+          <h2>₹<span id="total-withdraw">0</span></h2>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card balance-card text-center p-4">
+          <h5><i class="fas fa-balance-scale"></i> Balance</h5>
+          <h2>₹<span id="total-balance">0</span></h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transaction Forms -->
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="card p-4">
+          <h4 class="text-center mb-4 text-success">
+            <i class="fas fa-plus-circle"></i> Deposit Money
+          </h4>
+          <div class="mb-3">
+            <label for="deposit-field" class="form-label">Enter Amount (₹)</label>
+            <input id="deposit-field" class="form-control" type="number" placeholder="Enter deposit amount" min="1">
+          </div>
+          <button id="deposit-btn" class="btn btn-success btn-custom w-100">
+            <i class="fas fa-plus"></i> Deposit
+          </button>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="card p-4">
+          <h4 class="text-center mb-4 text-danger">
+            <i class="fas fa-minus-circle"></i> Withdraw Money
+          </h4>
+          <div class="mb-3">
+            <label for="withdraw-field" class="form-label">Enter Amount (₹)</label>
+            <input id="withdraw-field" class="form-control" type="number" placeholder="Enter withdraw amount" min="1">
+          </div>
+          <button id="withdraw-btn" class="btn btn-danger btn-custom w-100">
+            <i class="fas fa-minus"></i> Withdraw
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+      <button class="btn btn-primary btn-custom px-4" onclick="printStatement()">
+        <i class="fas fa-print"></i> Print Statement
+      </button>
+      <button class="btn btn-warning btn-custom px-4" id="reset-btn">
+        <i class="fas fa-undo"></i> Reset Totals
+      </button>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="card p-4">
+      <h4 class="mb-3"><i class="fas fa-history"></i> Transaction History</h4>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-history">
+            <!-- Transactions will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2025 <a href="https://webio.space" target="_blank" class="text-decoration-none text-white">FinRecord by Webio</a>. All Rights Reserved.</p>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal fade" id="profileModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Profile Settings</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="profile-form">
+            <div class="mb-3">
+              <label for="profile-username" class="form-label">Username</label>
+              <input type="text" class="form-control" id="profile-username" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="profile-name" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="profile-name" required>
+            </div>
+            <div class="mb-3">
+              <label for="profile-password" class="form-label">New Password (leave blank to keep current)</label>
+              <input type="password" class="form-control" id="profile-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-custom w-100">Update Profile</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support Modal -->
+  <div class="modal fade" id="supportModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Support Center</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="raise-ticket-tab" data-bs-toggle="tab" data-bs-target="#raise-ticket" type="button" role="tab">Raise Ticket</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="my-tickets-tab" data-bs-toggle="tab" data-bs-target="#my-tickets" type="button" role="tab">My Tickets</button>
+            </li>
+          </ul>
+          <div class="tab-content mt-3">
+            <div class="tab-pane fade show active" id="raise-ticket" role="tabpanel">
+              <form id="support-form">
+                <div class="mb-3">
+                  <label for="ticket-subject" class="form-label">Subject</label>
+                  <input type="text" class="form-control" id="ticket-subject" required placeholder="Brief description of the issue">
+                </div>
+                <div class="mb-3">
+                  <label for="ticket-description" class="form-label">Description</label>
+                  <textarea class="form-control" id="ticket-description" rows="4" required placeholder="Detailed description of your issue or request"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success btn-custom w-100">Submit Ticket</button>
+              </form>
+            </div>
+            <div class="tab-pane fade" id="my-tickets" role="tabpanel">
+              <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Ticket ID</th>
+                      <th>Subject</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="my-tickets-table">
+                    <!-- User's tickets will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+              <div id="no-tickets-message" class="text-center text-muted mt-3" style="display: none;">
+                No support tickets found.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- View User Ticket Modal -->
+  <div class="modal fade" id="viewUserTicketModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Ticket Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <strong>ID:</strong> <span id="user-ticket-id"></span>
+          </div>
+          <div class="mb-3">
+            <strong>Subject:</strong> <span id="user-ticket-subject"></span>
+          </div>
+          <div class="mb-3">
+            <strong>Description:</strong><br>
+            <p id="user-ticket-description"></p>
+          </div>
+          <div class="mb-3">
+            <strong>Status:</strong> <span id="user-ticket-status"></span>
+          </div>
+          <div class="mb-3">
+            <strong>Created:</strong> <span id="user-ticket-created"></span>
+          </div>
+          <div class="mb-3" id="user-ticket-closed-container" style="display: none;">
+            <strong>Closed:</strong> <span id="user-ticket-closed"></span>
+          </div>
+          <div class="mb-3" id="user-ticket-remarks-container" style="display: none;">
+            <strong>Admin Remarks:</strong><br>
+            <p id="user-ticket-remarks"></p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/cash-manager.js"></script>
+</body>
+</html>
